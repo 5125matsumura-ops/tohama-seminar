@@ -1,0 +1,375 @@
+@charset "UTF-8";
+
+/* トップ画面の「SCROLL」案内（斜めに割れはじめると消える） */
+.is-split .split-scroll {
+  position: absolute;
+  left: max(7vw, calc((100vw - 1240px)/2));
+  bottom: clamp(16px, 4vh, 36px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--lime);
+  font: 800 15px var(--font-display);
+  letter-spacing: .28em;
+  opacity: max(0, calc(1 - var(--pe) * 6));
+  pointer-events: none;
+}
+
+.split-scroll-arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--black);
+  background: var(--lime);
+  font: 800 22px/1 var(--font-ja);
+  box-shadow: 0 0 0 5px rgba(199, 243, 75, .22);
+  animation: split-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes split-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+/* =====================================================================
+   トップ → 合格実績：斜めに割れて切り替わる演出（index.html専用）
+   style.css のあとに読み込む。動きは split.js が制御する。
+   ・JSが動かない / 「動きを減らす」設定 / 画面に収まらない端末では、
+     演出なしで「トップ → 合格実績の見出し → 実績」と普通に縦に並ぶ。
+   ===================================================================== */
+
+:root {
+  --header-h: 83px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 71px;
+  }
+}
+
+/* ---------- 演出なし（標準）の並び ---------- */
+.split-wrap {
+  position: relative;
+}
+
+.split-stage {
+  position: relative;
+}
+
+.split-line {
+  display: none;
+}
+
+.split-scroll {
+  display: none;
+}
+
+.split-reveal {
+  --side: max(7vw, calc((100vw - 1240px)/2));
+  position: relative;
+  overflow: hidden;
+  padding: 110px var(--side) 30px;
+  background: var(--gray-light);
+}
+
+.split-reveal-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.split-reveal .section-heading {
+  margin: 0;
+}
+
+.split-reveal .section-heading h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.4;
+}
+
+/* 「合格実績」はライムの帯に黒文字で目立たせる */
+.split-reveal .section-heading h2 em {
+  color: var(--black);
+  background: var(--lime);
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.split-reveal .section-intro {
+  margin: 28px 0 0;
+  font-size: 14px;
+}
+
+/* 右肩上がりの階段（voiceページと同じモチーフ） */
+.split-reveal::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: min(38vw, 520px);
+  height: 62%;
+  background: var(--lime);
+  opacity: .9;
+  clip-path: polygon(0 100%, 0 80%, 20% 80%, 20% 64%, 40% 64%, 40% 48%, 60% 48%, 60% 32%, 80% 32%, 80% 14%, 100% 14%, 100% 100%);
+  pointer-events: none;
+}
+
+/* 背景の大きな薄い文字 */
+.split-reveal::after {
+  content: "RESULTS";
+  position: absolute;
+  left: 2vw;
+  bottom: -.14em;
+  z-index: 0;
+  color: rgba(17, 19, 18, .05);
+  font: 900 clamp(110px, 20vw, 300px)/1 var(--font-display);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.split-wrap+.results.section-pad {
+  padding-top: 48px;
+}
+
+/* ---------- 演出あり（JSが .is-split をつけたとき） ---------- */
+.split-wrap.is-split {
+  /* 画面に固定されたまま進む距離（スクロール量）を、高さとして確保する */
+  height: calc(100vh - var(--header-h) + 90vh);
+  height: calc(100svh - var(--header-h) + 90svh);
+}
+
+.is-split .split-stage {
+  --tx: 200vw;
+  --bx: 200vw;
+  --pe: 0;
+  --q: 0;
+  --lo: 0;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  background: var(--gray-light);
+}
+
+/* 下の層：合格実績の見出し画面 */
+.is-split .split-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+  transform: scale(calc(1.06 - var(--pe) * .06));
+  transform-origin: 50% 60%;
+}
+
+.is-split .split-reveal-inner {
+  opacity: var(--q);
+  transform: translate3d(0, calc((1 - var(--q)) * 40px), 0);
+}
+
+
+
+/* 上の層：トップ画面（斜めの線より左側だけ残る） */
+.is-split .hero {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: 100%;
+  min-height: 0;
+  padding-top: clamp(28px, 7vh, 90px);
+  padding-bottom: clamp(28px, 7vh, 90px);
+  grid-template-rows: minmax(0, 1fr);
+  clip-path: polygon(0 0, var(--tx) 0, var(--bx) 100%, 0 100%);
+}
+
+.is-split .hero.is-gone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 割れる動きにあわせて、中身も少し左へ流れる */
+.is-split .hero-content {
+  transform: translate3d(calc(var(--pe) * -60px), 0, 0);
+}
+
+.is-split .hero-visual {
+  height: min(100%, 560px);
+  min-height: 0;
+  align-self: center;
+  transform: translate3d(calc(var(--pe) * -110px), 0, 0);
+}
+
+.is-split .hero-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 斜めに走るライムの光る線 */
+.is-split .split-line {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  opacity: var(--lo);
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(199, 243, 75, .7));
+}
+
+.split-line span {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* 線のすぐ右側にできる、うっすらした光の帯 */
+.split-line-glow {
+  background: rgba(199, 243, 75, .16);
+  clip-path: polygon(var(--tx) 0, calc(var(--tx) + 90px) 0, calc(var(--bx) + 90px) 100%, var(--bx) 100%);
+}
+
+/* 太いライムの線 */
+.split-line-bar {
+  background: var(--lime);
+  clip-path: polygon(var(--tx) 0, calc(var(--tx) + 10px) 0, calc(var(--bx) + 10px) 100%, var(--bx) 100%);
+}
+
+/* 線の中心の白い芯（刃が光る感じ） */
+.split-line-core {
+  background: #fff;
+  clip-path: polygon(calc(var(--tx) + 4px) 0, calc(var(--tx) + 6px) 0, calc(var(--bx) + 6px) 100%, calc(var(--bx) + 4px) 100%);
+}
+
+/* 少し遅れてついてくる細い線 */
+.split-line-sub {
+  background: var(--lime);
+  opacity: .55;
+  clip-path: polygon(calc(var(--tx) + 26px) 0, calc(var(--tx) + 30px) 0, calc(var(--bx) + 30px) 100%, calc(var(--bx) + 26px) 100%);
+}
+
+/* ---------- タブレット・スマホ ---------- */
+@media (max-width: 1100px) {
+  .split-reveal {
+    --side: 6vw;
+  }
+
+  .is-split .split-scroll {
+    left: 6vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .split-reveal {
+    padding-top: 80px;
+  }
+
+  .is-split .split-reveal {
+    padding-top: 0;
+  }
+
+  .split-reveal::before {
+    width: 62vw;
+    height: 40%;
+    opacity: .3;
+  }
+}
+
+@media (max-width: 600px) {
+  .split-reveal {
+    --side: 22px;
+    padding-top: 68px;
+  }
+
+  .is-split .split-reveal {
+    padding-top: 0;
+  }
+
+  .split-reveal .section-heading h2 {
+    font-size: clamp(40px, 11vw, 52px);
+  }
+
+  .split-reveal .section-intro {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .split-wrap.is-split {
+    height: calc(100vh - var(--header-h) + 80vh);
+    height: calc(100svh - var(--header-h) + 80svh);
+  }
+
+  /* スマホは縦長なので、トップの中身を1画面に収まるように詰める */
+  .is-split .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 4vh, 44px) 22px 78px;
+  }
+
+  /* スマホは画像の上に重なるので、下の中央に黒い下地つきで置く */
+  .is-split .split-scroll {
+    left: 50%;
+    bottom: 14px;
+    gap: 12px;
+    padding: 5px 5px 5px 16px;
+    font-size: 13px;
+    background: rgba(17, 19, 18, .85);
+    border: 1px solid var(--lime);
+    transform: translateX(-50%);
+  }
+
+  .split-scroll-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .is-split .hero-content {
+    flex: 0 0 auto;
+    padding: 0;
+  }
+
+  .is-split .hero h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .is-split .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .is-split .hero-lead {
+    margin: 16px 0 8px;
+  }
+
+  .is-split .hero-copy {
+    margin-bottom: 18px;
+  }
+
+  .is-split .hero-visual {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 100px;
+    margin: clamp(14px, 3vh, 28px) 0 0;
+    align-self: stretch;
+  }
+
+
+}

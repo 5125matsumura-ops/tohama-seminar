@@ -1,0 +1,380 @@
+@charset "UTF-8";
+
+/* ===== 生徒の声ページ専用CSS（style.cssのあとに読み込む） ===== */
+
+/* 現在のページをメニューで示す */
+.global-nav>a[aria-current="page"] {
+  color: var(--lime);
+}
+
+/* ---------- ページ上部 ---------- */
+.page-hero {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 80px max(7vw, calc((100vw - 1240px)/2));
+  color: var(--white);
+  background: var(--black);
+}
+
+/* 右下がりではなく、右肩上がりの階段（成績が伸びるイメージ） */
+.page-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(40vw, 520px);
+  height: 82%;
+  background: var(--lime);
+  opacity: .9;
+  clip-path: polygon(0 100%, 0 80%, 20% 80%, 20% 64%, 40% 64%, 40% 48%, 60% 48%, 60% 32%, 80% 32%, 80% 14%, 100% 14%, 100% 100%);
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.breadcrumb {
+  margin: 0 0 38px;
+  color: #9fa79f;
+  font: 600 11px/1.2 var(--font-display);
+  letter-spacing: .16em;
+}
+
+.breadcrumb a {
+  transition: color .2s;
+}
+
+.breadcrumb a:hover {
+  color: var(--lime);
+}
+
+.breadcrumb span {
+  margin: 0 6px;
+}
+
+.page-hero h1 {
+  margin: 0;
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -.055em;
+}
+
+.page-hero-lead {
+  margin: 26px 0 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.9;
+  font-weight: 700;
+}
+
+/* ---------- 体験談の一覧 ---------- */
+.voice-index {
+  padding: 34px max(7vw, calc((100vw - 1240px)/2)) 40px;
+  color: var(--white);
+  background: var(--black-soft);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.voice-index-title {
+  margin: 0 0 16px;
+  color: var(--lime);
+  font: 700 12px/1.2 var(--font-display);
+  letter-spacing: .16em;
+}
+
+.voice-index-title span {
+  margin-left: 10px;
+  color: #9fa79f;
+  font: 500 11px var(--font-ja);
+  letter-spacing: 0;
+}
+
+.voice-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.voice-index a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  align-items: center;
+  height: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  transition: border-color .2s, background .2s;
+}
+
+.voice-index a:hover {
+  border-color: var(--lime);
+  background: rgba(199, 243, 75, .08);
+}
+
+.voice-index a span {
+  grid-row: 1 / 3;
+  color: var(--lime);
+  font: 800 28px/1 var(--font-display);
+}
+
+.voice-index a strong {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.voice-index a small {
+  color: #9fa79f;
+  font-size: 11px;
+}
+
+/* ---------- 体験談 ---------- */
+.voice-list {
+  background: var(--gray-light);
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  margin-bottom: 48px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+/* 偶数番目は左右を入れ替えて、単調にならないようにする */
+.story:nth-of-type(even) {
+  grid-template-columns: 1fr 340px;
+}
+
+.story:nth-of-type(even) .story-side {
+  order: 2;
+}
+
+.story-side {
+  padding: 40px 34px;
+  color: var(--white);
+  background: var(--black);
+}
+
+.story-number {
+  margin: 0 0 18px;
+  color: var(--lime);
+  font: 900 72px/1 var(--font-display);
+  letter-spacing: -.02em;
+}
+
+.story-badge {
+  margin: 0;
+  color: var(--lime);
+  font: 700 12px/1.2 var(--font-display);
+  letter-spacing: .16em;
+}
+
+.story-badge span {
+  margin-left: 10px;
+  color: #9fa79f;
+  font: 500 11px var(--font-ja);
+  letter-spacing: 0;
+}
+
+.story-side h2 {
+  margin: 16px 0 14px;
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.story-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 30px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.story-name::before {
+  content: "";
+  width: 25px;
+  height: 3px;
+  background: var(--lime);
+}
+
+.story-meta {
+  margin: 0;
+}
+
+.story-meta div {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+.story-meta dt {
+  color: #9fa79f;
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.story-meta dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.story-sample {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 3px 8px;
+  color: var(--black);
+  background: var(--lime);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.story-body {
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.story-body h3 {
+  margin: 0 0 32px;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.6;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.story-block {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.story-block p:not(.story-label) {
+  margin: 0;
+  color: #3d423d;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.story-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: #5c645d;
+  font: 700 12px/1.2 var(--font-display);
+  letter-spacing: .16em;
+}
+
+.story-block .story-label span {
+  color: #779b22;
+}
+
+.story-message {
+  margin-top: 20px;
+  padding: 22px 26px;
+  color: var(--white);
+  background: var(--black);
+  border-left: 4px solid var(--lime);
+}
+
+.story-message .story-label {
+  color: var(--lime);
+}
+
+.story-message .story-label span {
+  margin-left: 2px;
+  color: #9fa79f;
+  font: 500 10px var(--font-ja);
+  letter-spacing: 0;
+}
+
+.story-message p:not(.story-label) {
+  margin: 0;
+  color: #d7dcd6;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* ---------- タブレット・スマホ ---------- */
+@media (max-width: 900px) {
+  .page-hero {
+    min-height: 380px;
+    padding: 65px 6vw 70px;
+  }
+
+  .page-hero::after {
+    width: 62vw;
+    height: 46%;
+    opacity: .3;
+  }
+
+  .voice-index ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .story,
+  .story:nth-of-type(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .story:nth-of-type(even) .story-side {
+    order: 0;
+  }
+
+  .story-side {
+    padding: 32px 26px;
+  }
+
+  .story-number {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero {
+    min-height: 340px;
+    padding: 55px 22px 60px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 28px;
+  }
+
+  .voice-index {
+    padding: 28px 22px 32px;
+  }
+
+  .voice-index a {
+    padding: 12px 14px;
+    gap: 2px 10px;
+  }
+
+  .voice-index a span {
+    font-size: 22px;
+  }
+
+  .voice-index a strong {
+    font-size: 12px;
+  }
+
+  .story {
+    margin-bottom: 32px;
+  }
+
+  .story-body {
+    padding: 26px 22px 30px;
+  }
+
+  .story-message {
+    padding: 18px 20px;
+  }
+}
